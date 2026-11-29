@@ -344,8 +344,9 @@ h3 { font-size: var(--texto-lg); }
 /* Campo con error de validación: borde y mensaje en --color-error; el mensaje en texto lo distingue sin color */
 .campo-invalido span { color: var(--color-error-texto); }
 .campo input:disabled, .campo select:disabled { opacity: .5; cursor: not-allowed; }
-/* El ícono del calendario de date / datetime-local es oscuro por defecto: se invierte sobre el fondo oscuro */
-.campo input::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
+/* El ícono del calendario ya sale claro por `color-scheme: dark` (tokens.css): invertirlo lo dejaba negro */
+input::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .8; }
+input::-webkit-calendar-picker-indicator:hover { opacity: 1; }
 .campo-invalido input, .campo-invalido select { border-color: var(--color-error); }
 .campo-invalido input:focus-visible, .campo-invalido select:focus-visible { outline-color: var(--color-error); }
 .campo-mensaje { color: var(--color-error-texto); font-size: var(--texto-xs); }
@@ -1249,7 +1250,7 @@ span.butaca { cursor: not-allowed; }
 .filtros-cartelera select, .filtros-cartelera input, .filtros-acciones .boton {
   height: calc(var(--texto-md) * var(--interlineado) + 2 * var(--espacio-3) + 2px);
 }
-.filtros-cartelera select, .filtros-cartelera input { width: 100%; min-width: 0; color-scheme: dark; }
+.filtros-cartelera select, .filtros-cartelera input { width: 100%; min-width: 0; }
 .filtros-acciones { display: flex; flex-wrap: wrap; gap: var(--espacio-4); align-items: center; }
 .filtros-acciones .boton { flex: 1; }
 
@@ -1616,4 +1617,104 @@ span.butaca { cursor: not-allowed; }
   .buscador-tmdb-formulario {
     grid-template-columns: minmax(0, 1fr) auto;
   }
+}
+
+/* Página de error: una entrada de cine con el talón separado por una línea punteada y dos muescas */
+.contenido-error { display: flex; align-items: center; justify-content: center; }
+.pagina-error { width: 100%; max-width: var(--ancho-pagina-error); padding: var(--espacio-6) 0; }
+.pagina-error-ticket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--borde-fino);
+  border-radius: var(--radio-md);
+  background: var(--color-panel);
+  box-shadow: var(--sombra-panel);
+}
+.pagina-error-talon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-1);
+  padding: var(--espacio-5) var(--espacio-4);
+  border-bottom: 2px dashed var(--color-fondo);
+  background: var(--color-primario);
+}
+/* Muescas del corte: dos círculos del color del fondo sobre la línea punteada */
+.pagina-error-talon::before,
+.pagina-error-talon::after {
+  content: "";
+  position: absolute;
+  bottom: calc(var(--tamano-muesca-error) / -2);
+  width: var(--tamano-muesca-error);
+  height: var(--tamano-muesca-error);
+  border-radius: var(--radio-redondo);
+  background: var(--color-fondo);
+}
+.pagina-error-talon::before { left: calc(var(--tamano-muesca-error) / -2); }
+.pagina-error-talon::after { right: calc(var(--tamano-muesca-error) / -2); }
+.pagina-error-etiqueta {
+  font-family: var(--fuente-titulos);
+  font-size: var(--texto-xs);
+  letter-spacing: var(--espaciado-letras-ancho);
+  text-transform: uppercase;
+}
+.pagina-error-codigo {
+  font-family: var(--fuente-titulos);
+  font-size: var(--texto-codigo-error);
+  font-weight: var(--peso-negrita);
+  line-height: 1;
+}
+.pagina-error-cuerpo { padding: var(--espacio-6) var(--espacio-5); }
+.pagina-error-escena {
+  margin: 0 0 var(--espacio-2);
+  color: var(--color-primario-texto);
+  font-family: var(--fuente-titulos);
+  font-size: var(--texto-xs);
+  letter-spacing: var(--espaciado-letras);
+  text-transform: uppercase;
+}
+.pagina-error-cuerpo h1 { margin: 0 0 var(--espacio-3); font-size: var(--texto-2xl); }
+.pagina-error-mensaje { margin: 0 0 var(--espacio-5); color: var(--color-texto-secundario); }
+.pagina-error-acciones { display: flex; flex-wrap: wrap; gap: var(--espacio-3); }
+
+@media (min-width: 48rem) {
+  .pagina-error-ticket { flex-direction: row; }
+  .pagina-error-talon {
+    flex: 0 0 var(--ancho-talon-error);
+    border-bottom: 0;
+    border-right: 2px dashed var(--color-fondo);
+  }
+  .pagina-error-talon::before,
+  .pagina-error-talon::after { left: auto; right: calc(var(--tamano-muesca-error) / -2); bottom: auto; }
+  .pagina-error-talon::before { top: calc(var(--tamano-muesca-error) / -2); }
+  .pagina-error-talon::after { bottom: calc(var(--tamano-muesca-error) / -2); }
+  .pagina-error-cuerpo { padding: var(--espacio-7) var(--espacio-6); }
+  .pagina-error-cuerpo h1 { font-size: var(--texto-3xl); }
+}
+
+/* Select de formularios y filtros: flecha propia (una "v" con dos degradés del color tenue), separada del borde
+   como el texto, en lugar de la nativa que el navegador dibuja pegada al borde y en negro en algunos sistemas. */
+.campo select, .filtro select, .filtros-cartelera select, .validar-formulario select {
+  appearance: none;
+  padding-right: var(--espacio-7);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--color-texto-tenue) 50%),
+    linear-gradient(135deg, var(--color-texto-tenue) 50%, transparent 50%);
+  background-position:
+    right calc(var(--espacio-4) + var(--tamano-flecha-select)) center,
+    right var(--espacio-4) center;
+  background-size: var(--tamano-flecha-select) var(--tamano-flecha-select);
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.campo select:disabled, .filtro select:disabled { cursor: not-allowed; }
+/* Autocompletado de Chrome/Safari: sin esto pinta el campo de blanco o amarillo con texto oscuro */
+input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-texto);
+  box-shadow: 0 0 0 100vmax var(--color-superficie) inset;
+  caret-color: var(--color-texto);
 }

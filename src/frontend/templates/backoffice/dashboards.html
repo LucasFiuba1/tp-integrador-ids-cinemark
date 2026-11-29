@@ -36,7 +36,10 @@
 {% endmacro %}
 
 {% block admin %}
-  {{ cabecera_pagina("Dashboards", bajada="Ventas y ocupación del período elegido") }}
+  {# El PDF usa los mismos filtros que la vista: el link se arma con los que están aplicados. #}
+  {{ cabecera_pagina("Dashboards", bajada="Ventas y ocupación del período elegido",
+       accion={"texto": "Descargar PDF", "url": url_for("backoffice.reporte_ventas_pdf", **filtros)}
+              if not errores else none) }}
 
   {# Formulario GET: los filtros quedan en la URL, así se puede recargar o compartir la vista filtrada. #}
   <form method="get" action="{{ url_for('backoffice.dashboards') }}" class="panel formulario-linea dashboards-filtros"

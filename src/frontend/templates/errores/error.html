@@ -1,0 +1,31 @@
+{# Página de error común (403, 404, 405 y 500): una entrada de cine "rota" con el código, el título y qué hacer.
+   error: {"codigo", "etiqueta", "titulo", "mensaje"} de PAGINAS_DE_ERROR en app.py. #}
+{% extends "base.html" %}
+{% from "macros.html" import boton %}
+
+{% block titulo %}{{ error.titulo }} · Cine Paradiso{% endblock %}
+{% block clase_contenido %}contenido-error{% endblock %}
+
+{% block contenido %}
+  <section class="pagina-error" aria-labelledby="titulo-error">
+    <div class="pagina-error-ticket">
+      <div class="pagina-error-talon" aria-hidden="true">
+        <span class="pagina-error-etiqueta">Error</span>
+        <span class="pagina-error-codigo">{{ error.codigo }}</span>
+      </div>
+      <div class="pagina-error-cuerpo">
+        <p class="pagina-error-escena">Escena {{ error.codigo }} · {{ error.etiqueta }}</p>
+        <h1 id="titulo-error">{{ error.titulo }}</h1>
+        <p class="pagina-error-mensaje">{{ error.mensaje }}</p>
+        <div class="pagina-error-acciones">
+          {{ boton("Ir a la cartelera", variante="rojo", url=url_for("publico.inicio")) }}
+          {% if session.get("rol") == "admin" %}
+            {{ boton("Ir al backoffice", variante="borde", url=url_for("backoffice.inicio")) }}
+          {% elif not session.get("token") and error.codigo == 403 %}
+            {{ boton("Ingresar", variante="borde", url=url_for("publico.ingresar")) }}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
