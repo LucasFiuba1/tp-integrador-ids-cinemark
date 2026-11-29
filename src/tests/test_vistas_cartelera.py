@@ -384,7 +384,7 @@ def test_detalle_de_pelicula_inexistente_muestra_404_amigable(cliente_frontend, 
     html = respuesta.get_data(as_text=True)
     assert respuesta.status_code == 404
     assert "No encontramos esa página" in html
-    assert 'href="/">cartelera</a>' in html
+    assert 'href="/">Ir a la cartelera</a>' in html
     llamar.assert_called_once_with("GET", "/api/peliculas/99")
 
 

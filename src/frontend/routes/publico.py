@@ -3,6 +3,7 @@ from datetime import date, datetime
 
 from flask import (
     Blueprint,
+    abort,
     current_app,
     flash,
     redirect,
@@ -213,7 +214,7 @@ def detalle_pelicula(id):
         error = {"status": 502, "codigo": "RESPUESTA_INVALIDA", "mensaje": "No pudimos leer la película. Probá de nuevo."}
     if error:
         if error["status"] == 404:
-            return render_template("errores/404.html"), 404
+            abort(404)  # página de error común (errores/error.html)
         flash(error["mensaje"], "error")
         return redirect(url_for("publico.inicio"))
     locales = _opciones_locales()

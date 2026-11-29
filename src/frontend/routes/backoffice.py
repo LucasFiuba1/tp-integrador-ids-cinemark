@@ -1,10 +1,11 @@
 """Páginas del administrador (ABM, dashboards y validación de QR)."""
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
-from flask import Blueprint, flash, redirect, render_template, request, session, url_for
+from flask import Blueprint, Response, flash, redirect, render_template, request, session, url_for
 
 from src.frontend.api_client import llamar
 from src.frontend.filtros import hora
+from src.frontend.reporte_pdf import generar_reporte_ventas
 from src.frontend.sesion import requiere_admin
 from src.frontend.validaciones import (
     datos_funcion,
@@ -469,6 +470,39 @@ def dashboards():
         **tableros,
     )
     return pagina, 400 if errores else 200
+
+
+def _nombre_local(locales, local_id):
+    for local in locales:
+        if str(local["id"]) == local_id:
+            return local["nombre"]
+    return "Todos los locales"
+
+
+@backoffice_bp.get("/dashboards/reporte.pdf")
+@requiere_admin
+def reporte_ventas_pdf():
+    """Descarga el reporte de ventas en PDF con los mismos filtros que la vista de dashboards.
+
+    Si los filtros son inválidos o algún tablero no responde, vuelve a los dashboards (que muestran el motivo) en
+    lugar de entregar un PDF incompleto.
+    """
+    filtros = _filtros_dashboards(request.args)
+    errores = validar_filtros_dashboards(filtros)
+    locales, respuestas = _llamar_dashboards(filtros, errores)
+    if errores or len(respuestas) < len(TABLEROS) or None in respuestas.values():
+        flash("No se pudo generar el PDF. Revisá los filtros e intentá de nuevo.", "error")
+        return redirect(url_for("backoffice.dashboards", **filtros))
+    pdf = generar_reporte_ventas({
+        "desde": filtros["desde"],
+        "hasta": filtros["hasta"],
+        "local": _nombre_local(locales, filtros["local_id"]),
+        "generado": datetime.now(),
+        **respuestas,
+    })
+    nombre = f"reporte-ventas-{filtros['desde']}-al-{filtros['hasta']}.pdf"
+    return Response(pdf, mimetype="application/pdf",
+                    headers={"Content-Disposition": f'attachment; filename="{nombre}"'})
 
 
 CAMPOS_EDICION_PELICULA = (

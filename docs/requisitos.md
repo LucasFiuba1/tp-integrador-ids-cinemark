@@ -31,6 +31,9 @@ Reseñas solo para quienes asistieron · PDF de ventas · Docker · hosting grat
 
 - [x] Docker: `Dockerfile` y `docker-compose.yml` (MySQL + API + sitio) para correr todo en local.
 - [x] Hosting gratuito: apps en Render (`render.yaml`) y base en TiDB Cloud (`docs/despliegue.md`).
+- [x] PDF de ventas: botón "Descargar PDF" en Backoffice → Dashboards (`/admin/dashboards/reporte.pdf`, mismos
+      filtros que la vista). Lo arma el frontend con `fpdf2` (`src/frontend/reporte_pdf.py`) a partir de los mismos
+      endpoints JSON de los dashboards: la API sigue respondiendo solo JSON y el navegador solo sigue un link.
 
 ## Requisitos técnicos obligatorios
 
