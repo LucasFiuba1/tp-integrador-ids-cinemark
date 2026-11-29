@@ -67,6 +67,13 @@ Pesos: `--peso-normal` (400), `--peso-medio` (500), `--peso-negrita` (700). Inte
 | `--alto-grafico` | 192 px (gráfico de columnas de los dashboards) |
 | `--ancho-columna-grafico` | 96 px (ancho máximo de cada columna del gráfico) |
 | `--transicion` | 150 ms para hover |
+| `--ancho-pagina-error`, `--texto-codigo-error`, `--ancho-talon-error`, `--tamano-muesca-error` | página de error (entrada de cine con talón) |
+| `--tamano-flecha-select` | 5 px, cada mitad de la flecha propia de los `select` |
+
+`:root` declara `color-scheme: dark`: los controles nativos (calendario de `date`, flechas de `number`, lista de un
+`select`, scrollbars) salen claros sobre el fondo oscuro. No invertirlos con `filter`, porque quedan negros.
+Los `select` de `.campo`, `.filtro`, la cartelera y validar ingreso usan `appearance: none` con una flecha propia
+dibujada con degradés en `--color-texto-tenue`, separada del borde por `--espacio-4`.
 
 ## Breakpoints (mobile-first)
 
@@ -163,6 +170,12 @@ alta/edición de los ABM: campos apilados en mobile y en una fila con el botón 
 | `casilla(nombre, etiqueta, valor='', error='')` | Checkbox con su texto (aceptar términos), con el mismo manejo de error que `campo`. |
 | `boton(texto, variante='blanco', tipo='submit', url='', bloque=false, clase='', formulario='', deshabilitado=false, nombre='', valor='')` | Botón del Figma con variantes `blanco` (por defecto), `rojo` (acción principal destacada, `--color-primario`) y `borde` (secundaria, fondo transparente). Con `url` es un link `<a>` para acciones GET; sin `url` es un `<button>`. `bloque` lo estira a todo el ancho, `clase` suma clases de la pantalla y `formulario` es el `id` del `<form>` que envía el botón cuando queda fuera de él (resumen del pago). `deshabilitado` agrega `disabled` (o `aria-disabled` sin `href` en el link) y lo muestra atenuado. `nombre` y `valor` identifican qué botón envió el formulario cuando hay varios (paso de servicios: `accion=pago`). |
 | `campo(nombre, etiqueta, tipo='text', valor='', requerido=true, placeholder='', autocompletar='', minimo=none, maximo=none, paso=none, opciones=[], error='', enfocar=false, deshabilitado=false)` | Label + campo + mensaje de error. `tipo`: `text`, `email`, `password`, `number`, `date`, `datetime-local` o `select`. `minimo` / `maximo` son `minlength` / `maxlength` en texto y `min` / `max` en `number` y fechas; `paso` es el `step`. En `select`, `opciones` es una lista `{"valor", "texto"}` (como `filtro`) y `placeholder` va como opción vacía. Con `error` marca el borde en `--color-error` y muestra el mensaje debajo con `aria-describedby`. |
+
+### Página de error
+
+`errores/error.html` es la única página de error (403, 404, 405 y 500): una entrada de cine con el código en el talón
+rojo y el título, el mensaje y las acciones en el cuerpo. Los textos de cada código están en `PAGINAS_DE_ERROR`
+(`src/frontend/app.py`); para mostrarla desde una vista, `abort(<código>)`.
 
 ## Ejemplo
 

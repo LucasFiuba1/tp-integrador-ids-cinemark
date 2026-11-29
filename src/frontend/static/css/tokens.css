@@ -3,6 +3,10 @@
    Todos los componentes y pantallas usan estas variables: no escribir colores ni medidas sueltas.
    Detalle y ejemplos de uso en docs/design_system.md. */
 :root {
+  /* El sitio es oscuro: los controles nativos (calendario de date, flechas de number, scrollbars, lista de un select
+     y autocompletado) se dibujan claros sobre fondo oscuro en vez de negros. */
+  color-scheme: dark;
+
   /* Colores: fondos, de más oscuro a más claro */
   --color-fondo: #14120f;            /* fondo de página, header y footer */
   --color-panel: #1f1c19;            /* tarjetas, paneles, sidebar del backoffice */
@@ -105,6 +109,15 @@
   /* Mi perfil (SCRUM-116, Figma 26:781 / 26:2237) */
   --tamano-avatar: 3.5rem;              /* 56 px: círculo con la inicial del cliente */
   --ancho-poster-compra: 4rem;          /* 64 px: póster chico de cada compra */
+
+  /* Página de error (entrada de cine rota) */
+  --ancho-pagina-error: 46rem;          /* 736 px: tope de la entrada en desktop */
+  --texto-codigo-error: 5rem;           /* 80 px: código del error en el talón */
+  --ancho-talon-error: 12rem;           /* 192 px: talón de la entrada en desktop */
+  --tamano-muesca-error: 1.5rem;        /* 24 px: muescas semicirculares del corte de la entrada */
+
+  /* Flecha propia de los select (reemplaza la nativa, que queda pegada al borde) */
+  --tamano-flecha-select: .3125rem;     /* 5 px: cada mitad de la "v" dibujada con dos degradés */
 }
 
 /* Breakpoints (mobile-first, se usan como valores literales porque CSS no admite variables en @media):
